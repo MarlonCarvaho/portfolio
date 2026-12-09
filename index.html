@@ -43,7 +43,7 @@
     }
   </script>
 
-  <!-- Estilos Complementares (Travamento Mobile, Apple Glass em Barras/Botões e 3D Folder) -->
+  <!-- Estilos Complementares (Travamento Mobile, Liquid Glass em Barras/Botões e 3D Folder) -->
   <style>
     html, body {
       background-color: #090d16;
@@ -60,31 +60,127 @@
     }
 
     /* =====================================================================
-       EFEITO GLASS (Estilo expo-glass-effect) — APENAS EM BARRAS E BOTÕES
+       EFEITO EXPO-GLASS-EFFECT (APPLE LIQUID GLASS)
+       Aplicado EXCLUSIVAMENTE nas BARRAS e BOTÕES do site
        ===================================================================== */
     .expo-glass-bar {
-      background: rgba(11, 16, 28, 0.72);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 8px 30px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(13, 19, 34, 0.56) 100%
+      );
+      backdrop-filter: blur(24px) saturate(195%) brightness(1.06);
+      -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.35),
+        0 10px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .expo-glass-bar-top {
+      background: linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(13, 19, 34, 0.58) 100%
+      );
+      backdrop-filter: blur(24px) saturate(195%) brightness(1.06);
+      -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.06);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        0 -8px 28px rgba(0, 0, 0, 0.38);
     }
 
     .expo-glass-pill {
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 6px 20px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(15, 23, 42, 0.52) 100%
+      );
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow:
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.26),
+        inset 0 -1px 1px 0 rgba(0, 0, 0, 0.3),
+        0 8px 24px rgba(0, 0, 0, 0.34);
     }
 
+    /* Botão base com vidro líquido translúcido e borda especular */
     .expo-glass-btn {
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 4px 16px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+      background-image: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.05) 45%,
+        rgba(255, 255, 255, 0.01) 65%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+      backdrop-filter: blur(18px) saturate(190%) brightness(1.08);
+      -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 1px 0 rgba(0, 0, 0, 0.28),
+        0 6px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
     }
 
-    /* Cards sólidos e limpos (sem glass blur, conforme solicitado) */
+    .expo-glass-btn:hover {
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow:
+        inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -1px 1px 0 rgba(0, 0, 0, 0.25),
+        0 10px 26px rgba(6, 182, 212, 0.24);
+    }
+
+    /* Variações de tinta translúcida do Liquid Glass para botões */
+    .glass-tint-neutral {
+      background-color: rgba(255, 255, 255, 0.07);
+    }
+    .glass-tint-neutral:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-tint-cyan {
+      background-color: rgba(6, 182, 212, 0.22);
+      border-color: rgba(103, 232, 249, 0.38);
+    }
+    .glass-tint-cyan:hover {
+      background-color: rgba(6, 182, 212, 0.38);
+      border-color: rgba(165, 243, 252, 0.65);
+    }
+
+    .glass-tint-primary {
+      background-color: rgba(14, 116, 144, 0.48);
+      border-color: rgba(103, 232, 249, 0.45);
+    }
+    .glass-tint-primary:hover {
+      background-color: rgba(6, 182, 212, 0.62);
+      border-color: rgba(207, 250, 254, 0.75);
+    }
+
+    .glass-tint-indigo {
+      background-color: rgba(79, 70, 229, 0.28);
+      border-color: rgba(165, 180, 252, 0.42);
+    }
+    .glass-tint-indigo:hover {
+      background-color: rgba(79, 70, 229, 0.46);
+      border-color: rgba(199, 210, 254, 0.7);
+    }
+
+    .glass-tint-rose {
+      background-color: rgba(244, 63, 94, 0.22);
+      border-color: rgba(253, 164, 175, 0.38);
+    }
+    .glass-tint-rose:hover {
+      background-color: rgba(244, 63, 94, 0.45);
+      border-color: rgba(254, 205, 211, 0.68);
+    }
+
+    /* Cards sólidos e limpos (SEM efeito glass, conforme solicitado) */
     .solid-card {
       background: #0f1626;
       border: 1px solid rgba(51, 65, 85, 0.65);
@@ -111,34 +207,44 @@
     }
 
     /* =====================================================================
-       3D FOLDER & PREVIEW FAN-OUT (Adaptado do componente 3d-folder.tsx)
+       3D FOLDER & PREVIEW FAN-OUT AMPLIADO NO HOVER
        ===================================================================== */
     .folder-card-wrapper {
-      perspective: 1200px;
+      perspective: 1400px;
       transform-style: preserve-3d;
+    }
+
+    .folder-card-wrapper:hover {
+      z-index: 30;
     }
 
     .folder-fan-card {
       position: absolute;
-      width: 72px;
-      height: 96px;
+      width: 176px;
+      height: 116px;
       left: 50%;
-      top: 12px;
-      margin-left: -36px;
-      border-radius: 10px;
+      top: 6px;
+      margin-left: -88px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(6, 182, 212, 0.25);
       opacity: 0;
       pointer-events: none;
       transform: translateY(20px) translateX(0px) rotate(0deg) scale(0.45);
-      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+      transition: transform 0.62s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .folder-card-wrapper:hover .folder-fan-card,
     .folder-card-wrapper.folder-open .folder-fan-card {
       opacity: 1;
       pointer-events: auto;
+    }
+
+    .folder-fan-card:hover {
+      border-color: #22d3ee !important;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.92), 0 0 20px rgba(6, 182, 212, 0.45) !important;
+      z-index: 60 !important;
     }
 
     /* Estado inicial antes da mola física atuar */
@@ -173,7 +279,7 @@
   </div>
 
   <!-- =====================================================================
-       BARRA DE NAVEGAÇÃO FIXA E RESPONSIVA (COM EFEITO GLASS)
+       BARRA DE NAVEGAÇÃO FIXA E RESPONSIVA (COM EXPO-GLASS-EFFECT)
        ===================================================================== -->
   <header class="fixed top-0 left-0 right-0 z-40 expo-glass-bar">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -199,26 +305,26 @@
           <a href="#stack" class="hover:text-cyan-400 transition-colors">Stack & Skills</a>
           <a href="#projetos" class="hover:text-cyan-400 transition-colors">Projetos</a>
           <a href="#trajetoria" class="hover:text-cyan-400 transition-colors">Trajetória</a>
-          <a href="#contato" class="expo-glass-btn px-4 py-2 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-400/35 hover:bg-cyan-500 hover:text-slate-950 font-semibold transition-colors">
+          <a href="#contato" class="expo-glass-btn glass-tint-cyan px-4 py-2 rounded-xl text-cyan-200 hover:text-white font-semibold">
             Falar Comigo
           </a>
         </nav>
 
         <!-- Botão Menu Mobile -->
-        <button id="mobile-menu-btn" aria-label="Abrir menu" class="expo-glass-btn md:hidden p-2.5 rounded-xl bg-slate-800/60 border border-slate-600/60 text-slate-200 hover:text-cyan-400 focus:outline-none">
+        <button id="mobile-menu-btn" aria-label="Abrir menu" class="expo-glass-btn glass-tint-neutral md:hidden p-2.5 rounded-xl text-slate-100 hover:text-cyan-300 focus:outline-none">
           <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open"></i>
           <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close"></i>
         </button>
       </div>
     </div>
 
-    <!-- Dropdown Menu Mobile (COM EFEITO GLASS) -->
-    <div id="mobile-menu" class="hidden md:hidden expo-glass-bar border-t border-slate-800/80 px-4 pt-3 pb-6 space-y-2">
-      <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 hover:text-cyan-400 font-medium">Sobre Mim</a>
-      <a href="#stack" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 hover:text-cyan-400 font-medium">Stack & Skills</a>
-      <a href="#projetos" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 hover:text-cyan-400 font-medium">Projetos</a>
-      <a href="#trajetoria" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 hover:text-cyan-400 font-medium">Experiência & Formação</a>
-      <a href="#contato" class="mobile-link expo-glass-btn block px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-500/85 to-indigo-600/85 border border-white/20 text-white font-semibold text-center mt-2">
+    <!-- Dropdown Menu Mobile (COM EXPO-GLASS-EFFECT) -->
+    <div id="mobile-menu" class="hidden md:hidden expo-glass-bar border-t border-white/15 px-4 pt-3 pb-6 space-y-2">
+      <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-cyan-300 font-medium">Sobre Mim</a>
+      <a href="#stack" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-cyan-300 font-medium">Stack & Skills</a>
+      <a href="#projetos" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-cyan-300 font-medium">Projetos</a>
+      <a href="#trajetoria" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-cyan-300 font-medium">Experiência & Formação</a>
+      <a href="#contato" class="mobile-link expo-glass-btn glass-tint-primary block px-4 py-3 rounded-xl text-white font-semibold text-center mt-2">
         Entrar em Contato
       </a>
     </div>
@@ -262,13 +368,13 @@
             <span class="text-slate-200 font-medium">Java, Python, Node.js, PostgreSQL e Firebase</span> — unindo engenharia de software moderna à experiência prática em ambientes críticos de TI, redes e servidores <span class="text-slate-200 font-medium">Linux</span>.
           </p>
 
-          <!-- Botões de Ação (CTA COM EFEITO GLASS) -->
+          <!-- Botões de Ação (COM EXPO-GLASS-EFFECT) -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-            <a href="#projetos" class="expo-glass-btn inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500/85 to-indigo-600/85 hover:from-cyan-400 hover:to-indigo-500 border border-white/20 text-white font-semibold transition-transform active:scale-95">
+            <a href="#projetos" class="expo-glass-btn glass-tint-primary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-white font-semibold active:scale-95">
               <i data-lucide="folder-git-2" class="w-5 h-5"></i>
               Explorar Projetos
             </a>
-            <a href="#contato" class="expo-glass-btn inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-slate-800/55 hover:bg-slate-800/80 border border-slate-600/60 text-slate-100 hover:text-cyan-300 font-semibold transition-colors active:scale-95">
+            <a href="#contato" class="expo-glass-btn glass-tint-neutral inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-slate-100 hover:text-cyan-200 font-semibold active:scale-95">
               <i data-lucide="send" class="w-5 h-5 text-cyan-400"></i>
               Falar Comigo
             </a>
@@ -483,7 +589,7 @@
     </section>
 
     <!-- =====================================================================
-         4. PROJETOS EM DESTAQUE (3D FOLDER HOVER + MODAL + ZOOM LIGHTBOX)
+         4. PROJETOS EM DESTAQUE (3D FOLDER HOVER GRANDE + MODAL + ZOOM LIGHTBOX)
          ===================================================================== -->
     <section id="projetos" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto spring-reveal">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -495,9 +601,9 @@
           </p>
         </div>
 
-        <!-- Barra de Filtro Interativo (COM EFEITO GLASS) -->
+        <!-- Barra de Filtro Interativo (COM EXPO-GLASS-EFFECT) -->
         <div class="expo-glass-pill inline-flex flex-wrap p-1.5 rounded-2xl self-start md:self-auto gap-1" role="tablist">
-          <button data-filter="all" class="filter-btn expo-glass-btn active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500/85 to-indigo-600/85 border border-white/20 text-white transition-all cursor-pointer">
+          <button data-filter="all" class="filter-btn expo-glass-btn glass-tint-primary active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white cursor-pointer">
             Todos (6)
           </button>
           <button data-filter="web" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
@@ -527,7 +633,7 @@
 
             <!-- Título e Descrição -->
             <h3 class="text-xl font-bold text-white mb-2.5">
-              Emah (Emá) — Plataforma SaaS de Gestão e Automação
+              Emah — Plataforma SaaS de Gestão e Automação
             </h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-5">
               Sistema completo de agendamento, controle financeiro e envio automático de lembretes via WhatsApp para profissionais de beleza e estética, reduzindo faltas e organizando o fluxo de caixa.
@@ -543,13 +649,13 @@
               <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-300">Render</span>
             </div>
 
-            <!-- Botões de Ação (COM EFEITO GLASS) -->
+            <!-- Botões de Ação (COM EXPO-GLASS-EFFECT) -->
             <div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-slate-800/80">
-              <a href="https://emahagenda.vercel.app/index.html" target="_blank" rel="noopener noreferrer" class="expo-glass-btn inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 border border-cyan-400/35 text-xs font-semibold transition-colors">
+              <a href="https://emahagenda.vercel.app/index.html" target="_blank" rel="noopener noreferrer" class="expo-glass-btn glass-tint-cyan inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-cyan-200 hover:text-white text-xs font-semibold">
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 Ver Projeto
               </a>
-              <span class="expo-glass-btn inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800/55 text-slate-400 border border-slate-700/80 text-xs font-semibold cursor-not-allowed" title="Repositório privado por ser um produto comercial">
+              <span class="expo-glass-btn glass-tint-neutral inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-slate-300 text-xs font-semibold cursor-not-allowed" title="Repositório privado por ser um produto comercial">
                 <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-400"></i>
                 Código Privado
               </span>
@@ -586,13 +692,13 @@
               <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-300">Hosting</span>
             </div>
 
-            <!-- Botões de Ação (COM EFEITO GLASS) -->
+            <!-- Botões de Ação (COM EXPO-GLASS-EFFECT) -->
             <div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-slate-800/80">
-              <a href="https://aldeia-21.web.app/index.html" target="_blank" rel="noopener noreferrer" class="expo-glass-btn inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 border border-cyan-400/35 text-xs font-semibold transition-colors">
+              <a href="https://aldeia-21.web.app/index.html" target="_blank" rel="noopener noreferrer" class="expo-glass-btn glass-tint-cyan inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-cyan-200 hover:text-white text-xs font-semibold">
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 Acessar App
               </a>
-              <span class="expo-glass-btn inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800/55 text-slate-400 border border-slate-700/80 text-xs font-semibold cursor-not-allowed" title="Repositório privado">
+              <span class="expo-glass-btn glass-tint-neutral inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-slate-300 text-xs font-semibold cursor-not-allowed" title="Repositório privado">
                 <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-400"></i>
                 Código Privado
               </span>
@@ -628,13 +734,13 @@
               <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-300">UI/UX</span>
             </div>
 
-            <!-- Botões de Ação (COM EFEITO GLASS) -->
+            <!-- Botões de Ação (COM EXPO-GLASS-EFFECT) -->
             <div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-slate-800/80">
-              <a href="https://marloncarvaho.github.io/Projeto-social/" target="_blank" rel="noopener noreferrer" class="expo-glass-btn inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 border border-cyan-400/35 text-xs font-semibold transition-colors">
+              <a href="https://marloncarvaho.github.io/Projeto-social/" target="_blank" rel="noopener noreferrer" class="expo-glass-btn glass-tint-cyan inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-cyan-200 hover:text-white text-xs font-semibold">
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 Ver Projeto
               </a>
-              <a href="https://github.com/MarlonCarvaho/Projeto-social" target="_blank" rel="noopener noreferrer" class="expo-glass-btn inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-700 text-slate-200 border border-slate-600/70 text-xs font-semibold transition-colors">
+              <a href="https://github.com/MarlonCarvaho/Projeto-social" target="_blank" rel="noopener noreferrer" class="expo-glass-btn glass-tint-neutral inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-slate-100 hover:text-white text-xs font-semibold">
                 <i data-lucide="github" class="w-3.5 h-3.5"></i>
                 GitHub
               </a>
@@ -670,13 +776,13 @@
               <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-300">Tipografia</span>
             </div>
 
-            <!-- Botões de Ação (COM EFEITO GLASS) -->
+            <!-- Botões de Ação (COM EXPO-GLASS-EFFECT) -->
             <div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-slate-800/80">
-              <a href="https://marloncarvaho.github.io/html-css3/desafios/desafio012/" target="_blank" rel="noopener noreferrer" class="expo-glass-btn inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 border border-cyan-400/35 text-xs font-semibold transition-colors">
+              <a href="https://marloncarvaho.github.io/html-css3/desafios/desafio012/" target="_blank" rel="noopener noreferrer" class="expo-glass-btn glass-tint-cyan inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-cyan-200 hover:text-white text-xs font-semibold">
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 Ver Projeto
               </a>
-              <a href="https://github.com/MarlonCarvaho/html-css3" target="_blank" rel="noopener noreferrer" class="expo-glass-btn inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-700 text-slate-200 border border-slate-600/70 text-xs font-semibold transition-colors">
+              <a href="https://github.com/MarlonCarvaho/html-css3" target="_blank" rel="noopener noreferrer" class="expo-glass-btn glass-tint-neutral inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-slate-100 hover:text-white text-xs font-semibold">
                 <i data-lucide="github" class="w-3.5 h-3.5"></i>
                 GitHub
               </a>
@@ -688,7 +794,7 @@
              PROJETO 5: SISTEMA DE CONTROLE DE ESTOQUE (DESKTOP + 3D FOLDER FAN)
              ================================================================= -->
         <article data-category="desktop" data-folder-project="estoque" class="project-card folder-card-wrapper solid-card rounded-2xl p-6 flex flex-col justify-between relative">
-          <!-- Leque 3D de miniaturas que saltam ao passar o mouse (estilo 3d-folder) -->
+          <!-- Leque 3D de miniaturas grandes que saltam ao passar o mouse -->
           <div class="folder-fan-layer pointer-events-none" aria-hidden="true"></div>
 
           <div>
@@ -716,9 +822,9 @@
               <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-indigo-300">NetBeans</span>
             </div>
 
-            <!-- Botão Especial com Efeito Glass -->
+            <!-- Botão Especial com EXPO-GLASS-EFFECT -->
             <div class="pt-4 border-t border-slate-800/80">
-              <button onclick="openProjectModal('estoque')" class="expo-glass-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500/30 to-cyan-500/30 hover:from-indigo-500 hover:to-cyan-500 text-indigo-100 hover:text-white border border-indigo-400/45 text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-95">
+              <button onclick="openProjectModal('estoque')" class="expo-glass-btn glass-tint-indigo w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-indigo-100 hover:text-white text-xs sm:text-sm font-semibold cursor-pointer active:scale-95">
                 <i data-lucide="image" class="w-4 h-4"></i>
                 Ver Prints & Detalhes Técnicos
               </button>
@@ -730,7 +836,7 @@
              PROJETO 6: MOUNTAINSHOTER (DESKTOP + 3D FOLDER FAN)
              ================================================================= -->
         <article data-category="desktop" data-folder-project="mountainshoter" class="project-card folder-card-wrapper solid-card rounded-2xl p-6 flex flex-col justify-between relative">
-          <!-- Leque 3D de miniaturas que saltam ao passar o mouse (estilo 3d-folder) -->
+          <!-- Leque 3D de miniaturas grandes que saltam ao passar o mouse -->
           <div class="folder-fan-layer pointer-events-none" aria-hidden="true"></div>
 
           <div>
@@ -757,9 +863,9 @@
               <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-indigo-300">Speedrun Ranking</span>
             </div>
 
-            <!-- Botão Especial com Efeito Glass -->
+            <!-- Botão Especial com EXPO-GLASS-EFFECT -->
             <div class="pt-4 border-t border-slate-800/80">
-              <button onclick="openProjectModal('mountainshoter')" class="expo-glass-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500/30 to-cyan-500/30 hover:from-indigo-500 hover:to-cyan-500 text-indigo-100 hover:text-white border border-indigo-400/45 text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-95">
+              <button onclick="openProjectModal('mountainshoter')" class="expo-glass-btn glass-tint-indigo w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-indigo-100 hover:text-white text-xs sm:text-sm font-semibold cursor-pointer active:scale-95">
                 <i data-lucide="image" class="w-4 h-4"></i>
                 Ver Prints & Detalhes Técnicos
               </button>
@@ -908,14 +1014,14 @@
             </div>
           </a>
 
-          <!-- Card 3: E-mail com Botão de Copiar (COM EFEITO GLASS NO BOTÃO) -->
+          <!-- Card 3: E-mail com Botão de Copiar (COM EXPO-GLASS-EFFECT NO BOTÃO) -->
           <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-400/60 transition-all flex flex-col justify-between">
             <div class="flex items-center justify-between mb-4">
               <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
                 <i data-lucide="mail" class="w-5 h-5"></i>
               </div>
               <!-- Botão Copiar E-mail -->
-              <button id="copy-email-btn" onclick="copyEmail()" class="expo-glass-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/75 hover:bg-cyan-500 border border-slate-600/70 text-slate-200 hover:text-slate-950 text-xs font-mono font-medium transition-colors cursor-pointer">
+              <button id="copy-email-btn" onclick="copyEmail()" class="expo-glass-btn glass-tint-neutral inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-slate-100 hover:text-cyan-200 text-xs font-mono font-medium cursor-pointer">
                 <i data-lucide="copy" class="w-3.5 h-3.5" id="copy-icon"></i>
                 <span id="copy-text">Copiar</span>
               </button>
@@ -965,7 +1071,7 @@
   <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/85">
     <div id="modal-spring-card" class="solid-card bg-[#0d1424] border border-slate-700/80 rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl relative">
       
-      <!-- Barra Cabeçalho do Modal (COM EFEITO GLASS) -->
+      <!-- Barra Cabeçalho do Modal (COM EXPO-GLASS-EFFECT) -->
       <div class="sticky top-0 z-10 flex items-center justify-between px-5 sm:px-6 py-4 expo-glass-bar">
         <div class="flex items-center gap-2.5 min-w-0 pr-2">
           <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0">
@@ -975,7 +1081,7 @@
             Título do Projeto
           </h3>
         </div>
-        <button onclick="closeProjectModal()" aria-label="Fechar janela" class="expo-glass-btn p-2 rounded-xl bg-slate-800/70 hover:bg-rose-500/25 border border-slate-600/60 text-slate-200 hover:text-rose-400 transition-colors cursor-pointer shrink-0">
+        <button onclick="closeProjectModal()" aria-label="Fechar janela" class="expo-glass-btn glass-tint-rose p-2 rounded-xl text-rose-200 hover:text-white cursor-pointer shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1016,12 +1122,12 @@
           </div>
         </div>
 
-        <!-- Stack e Botão GitHub (COM EFEITO GLASS NO BOTÃO) -->
+        <!-- Stack e Botão GitHub (COM EXPO-GLASS-EFFECT NO BOTÃO) -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-800">
           <div id="modal-tags" class="flex flex-wrap gap-1.5">
             <!-- Tags inseridas via JS -->
           </div>
-          <a id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer" class="expo-glass-btn inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800/75 hover:bg-slate-700 text-white border border-slate-600/70 text-xs font-semibold transition-all shrink-0">
+          <a id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer" class="expo-glass-btn glass-tint-neutral inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-white text-xs font-semibold shrink-0">
             <i data-lucide="github" class="w-4 h-4"></i>
             Ver Código no GitHub
           </a>
@@ -1032,11 +1138,11 @@
   </div>
 
   <!-- =====================================================================
-       LIGHTBOX FULLSCREEN COM ZOOM INTERATIVO (INSPIRED BY ImageLightbox)
+       LIGHTBOX FULLSCREEN COM ZOOM INTERATIVO
        ===================================================================== -->
   <div id="image-lightbox" class="fixed inset-0 z-[60] hidden flex-col justify-between bg-slate-950/95 select-none">
     
-    <!-- Barra Superior do Lightbox (COM EFEITO GLASS) -->
+    <!-- Barra Superior do Lightbox (COM EXPO-GLASS-EFFECT) -->
     <div class="expo-glass-bar relative z-20 flex items-center justify-between px-4 sm:px-6 py-3.5">
       <div class="flex items-center gap-3 min-w-0">
         <span id="lightbox-counter" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">
@@ -1047,19 +1153,19 @@
         </h4>
       </div>
 
-      <!-- Botões de Zoom e Fechar (COM EFEITO GLASS) -->
+      <!-- Botões de Zoom e Fechar (COM EXPO-GLASS-EFFECT) -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button onclick="zoomLightbox(-0.4)" aria-label="Diminuir zoom" title="Diminuir Zoom (-)" class="expo-glass-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800/70 hover:bg-slate-700 border border-slate-600/60 text-slate-200 flex items-center justify-center cursor-pointer active:scale-95">
+        <button onclick="zoomLightbox(-0.4)" aria-label="Diminuir zoom" title="Diminuir Zoom (-)" class="expo-glass-btn glass-tint-neutral w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-slate-100 flex items-center justify-center cursor-pointer active:scale-95">
           <i data-lucide="zoom-out" class="w-4 h-4"></i>
         </button>
         <span id="lightbox-zoom-label" class="font-mono text-xs text-slate-300 w-11 text-center">100%</span>
-        <button onclick="zoomLightbox(0.4)" aria-label="Aumentar zoom" title="Aumentar Zoom (+)" class="expo-glass-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800/70 hover:bg-slate-700 border border-slate-600/60 text-slate-200 flex items-center justify-center cursor-pointer active:scale-95">
+        <button onclick="zoomLightbox(0.4)" aria-label="Aumentar zoom" title="Aumentar Zoom (+)" class="expo-glass-btn glass-tint-neutral w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-slate-100 flex items-center justify-center cursor-pointer active:scale-95">
           <i data-lucide="zoom-in" class="w-4 h-4"></i>
         </button>
-        <button onclick="resetLightboxZoom()" aria-label="Resetar zoom" title="Resetar Zoom" class="expo-glass-btn hidden sm:flex px-2.5 h-10 rounded-xl bg-slate-800/70 hover:bg-slate-700 border border-slate-600/60 text-xs font-mono text-slate-200 items-center justify-center cursor-pointer">
+        <button onclick="resetLightboxZoom()" aria-label="Resetar zoom" title="Resetar Zoom" class="expo-glass-btn glass-tint-neutral hidden sm:flex px-2.5 h-10 rounded-xl text-xs font-mono text-slate-100 items-center justify-center cursor-pointer">
           Reset
         </button>
-        <button onclick="closeLightbox()" aria-label="Fechar visualização" title="Fechar (ESC)" class="expo-glass-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-500/20 hover:bg-rose-500 border border-rose-400/40 text-rose-200 hover:text-white flex items-center justify-center cursor-pointer ml-1 active:scale-95">
+        <button onclick="closeLightbox()" aria-label="Fechar visualização" title="Fechar (ESC)" class="expo-glass-btn glass-tint-rose w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-rose-200 hover:text-white flex items-center justify-center cursor-pointer ml-1 active:scale-95">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1067,8 +1173,8 @@
 
     <!-- Área Central da Imagem com Zoom e Pan (Arraste) -->
     <div id="lightbox-stage" class="relative flex-1 flex items-center justify-center overflow-hidden p-4 sm:p-8 touch-none">
-      <!-- Seta Anterior (COM EFEITO GLASS) -->
-      <button id="lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Imagem anterior" class="expo-glass-btn absolute left-3 sm:left-6 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-slate-800/75 hover:bg-cyan-500 border border-white/15 text-white hover:text-slate-950 flex items-center justify-center transition-colors cursor-pointer active:scale-90">
+      <!-- Seta Anterior (COM EXPO-GLASS-EFFECT) -->
+      <button id="lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Imagem anterior" class="expo-glass-btn glass-tint-neutral absolute left-3 sm:left-6 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full text-white flex items-center justify-center cursor-pointer active:scale-90">
         <i data-lucide="chevron-left" class="w-6 h-6"></i>
       </button>
 
@@ -1081,16 +1187,16 @@
         class="max-w-full max-h-[74vh] rounded-xl object-contain shadow-2xl border border-white/10 cursor-zoom-in"
       />
 
-      <!-- Seta Próxima (COM EFEITO GLASS) -->
-      <button id="lightbox-next" onclick="navigateLightbox(1)" aria-label="Próxima imagem" class="expo-glass-btn absolute right-3 sm:right-6 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-slate-800/75 hover:bg-cyan-500 border border-white/15 text-white hover:text-slate-950 flex items-center justify-center transition-colors cursor-pointer active:scale-90">
+      <!-- Seta Próxima (COM EXPO-GLASS-EFFECT) -->
+      <button id="lightbox-next" onclick="navigateLightbox(1)" aria-label="Próxima imagem" class="expo-glass-btn glass-tint-neutral absolute right-3 sm:right-6 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full text-white flex items-center justify-center cursor-pointer active:scale-90">
         <i data-lucide="chevron-right" class="w-6 h-6"></i>
       </button>
     </div>
 
-    <!-- Barra Inferior com Bolinhas de Navegação e Dica (COM EFEITO GLASS) -->
-    <div class="expo-glass-bar relative z-20 px-4 py-3 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5">
+    <!-- Barra Inferior com Bolinhas de Navegação e Dica (COM EXPO-GLASS-EFFECT) -->
+    <div class="expo-glass-bar-top relative z-20 px-4 py-3 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5">
       <div id="lightbox-dots" class="flex items-center gap-2"></div>
-      <span class="text-[11px] font-mono text-slate-400 text-center">
+      <span class="text-[11px] font-mono text-slate-300 text-center">
         Clique na imagem para alternar zoom • Arraste para mover quando ampliada
       </span>
     </div>
@@ -1125,7 +1231,7 @@
       let rafId = null;
 
       function step(now) {
-        const dt = Math.min((now - lastTime) / 1000, 0.032); // cap 32ms para estabilidade
+        const dt = Math.min((now - lastTime) / 1000, 0.032);
         lastTime = now;
 
         const force = -stiffness * (position - to);
@@ -1218,10 +1324,10 @@
         const selectedFilter = btn.getAttribute('data-filter');
 
         filterButtons.forEach(b => {
-          b.classList.remove('expo-glass-btn', 'bg-gradient-to-r', 'from-cyan-500/85', 'to-indigo-600/85', 'border', 'border-white/20', 'text-white');
+          b.classList.remove('expo-glass-btn', 'glass-tint-primary', 'text-white');
           b.classList.add('text-slate-300');
         });
-        btn.classList.add('expo-glass-btn', 'bg-gradient-to-r', 'from-cyan-500/85', 'to-indigo-600/85', 'border', 'border-white/20', 'text-white');
+        btn.classList.add('expo-glass-btn', 'glass-tint-primary', 'text-white');
         btn.classList.remove('text-slate-300');
 
         projectCards.forEach(card => {
@@ -1248,7 +1354,7 @@
     });
 
     // -----------------------------------------------------------------------
-    // 4. DADOS DOS PROJETOS DESKTOP & INTEGRAÇÃO 3D FOLDER HOVER
+    // 4. DADOS DOS PROJETOS DESKTOP & INTEGRAÇÃO 3D FOLDER HOVER AMPLIADA
     // -----------------------------------------------------------------------
     const desktopProjectsData = {
       estoque: {
@@ -1293,7 +1399,7 @@
       }
     };
 
-    // Popula o efeito leque 3D (3d-folder.tsx) nos cards Desktop ao passar o mouse
+    // Popula o efeito leque 3D grande nos cards Desktop ao passar o mouse
     document.querySelectorAll('[data-folder-project]').forEach(cardEl => {
       const key = cardEl.getAttribute('data-folder-project');
       const data = desktopProjectsData[key];
@@ -1307,29 +1413,32 @@
       fanLayer.innerHTML = previewImages.map((src, index) => {
         const factor = total > 1 ? (index - middle) / middle : 0;
         const rotation = factor * 20;
-        const translateX = factor * 52;
-        const translateY = -68 + Math.abs(factor) * 10;
+        const translateX = factor * 118;
+        const translateY = -108 + Math.abs(factor) * 16;
 
         return `
           <div
-            class="folder-fan-card cursor-pointer hover:ring-2 hover:ring-cyan-400"
+            class="folder-fan-card cursor-pointer group/fan"
             data-fan-tx="${translateX}"
             data-fan-ty="${translateY}"
             data-fan-rot="${rotation}"
-            style="z-index: ${25 + index}; transition-delay: ${index * 45}ms;"
+            style="z-index: ${35 + index}; transition-delay: ${index * 45}ms;"
             onclick="event.stopPropagation(); openLightbox('${key}', ${index});"
             title="Clique para abrir esta tela com zoom"
           >
             <img src="${src}" alt="${data.title} - Tela ${index + 1}" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-            <span class="absolute bottom-1 left-1.5 text-[9px] font-mono font-bold text-white">Tela ${index + 1}</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+            <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between">
+              <span class="text-[11px] font-mono font-bold text-white drop-shadow">Tela ${index + 1}</span>
+              <span class="text-[10px] font-mono text-cyan-300 opacity-90">Zoom ↗</span>
+            </div>
           </div>
         `;
       }).join('');
 
-      // Ativa transformação em leque + inclinação 3D no hover
+      // Ativa transformação em leque grande + inclinação 3D no hover
       cardEl.addEventListener('mouseenter', () => {
-        if (window.innerWidth < 640) return; // evita transbordo no mobile
+        if (window.innerWidth < 640) return;
         cardEl.style.transform = 'scale(1.02) rotate(-0.8deg)';
         cardEl.querySelectorAll('.folder-fan-card').forEach(fc => {
           const tx = fc.getAttribute('data-fan-tx');
@@ -1343,6 +1452,21 @@
         cardEl.style.transform = '';
         cardEl.querySelectorAll('.folder-fan-card').forEach(fc => {
           fc.style.transform = 'translateY(20px) translateX(0px) rotate(0deg) scale(0.45)';
+        });
+      });
+
+      // Destaque extra quando passa o mouse em cima de uma miniatura específica do leque
+      cardEl.querySelectorAll('.folder-fan-card').forEach(fc => {
+        fc.addEventListener('mouseenter', () => {
+          const tx = fc.getAttribute('data-fan-tx');
+          const ty = parseFloat(fc.getAttribute('data-fan-ty')) - 14;
+          fc.style.transform = `translateY(${ty}px) translateX(${tx}px) rotate(0deg) scale(1.22)`;
+        });
+        fc.addEventListener('mouseleave', () => {
+          const tx = fc.getAttribute('data-fan-tx');
+          const ty = fc.getAttribute('data-fan-ty');
+          const rot = fc.getAttribute('data-fan-rot');
+          fc.style.transform = `translateY(${ty}px) translateX(${tx}px) rotate(${rot}deg) scale(1)`;
         });
       });
     });
@@ -1675,13 +1799,15 @@
       document.body.removeChild(tempInput);
 
       copyText.textContent = 'Copiado!';
-      copyBtn.classList.remove('bg-slate-800/75', 'text-slate-200');
-      copyBtn.classList.add('bg-emerald-500', 'text-slate-950');
+      copyBtn.classList.remove('glass-tint-neutral', 'text-slate-100');
+      copyBtn.style.backgroundColor = 'rgba(16, 185, 129, 0.45)';
+      copyBtn.classList.add('text-white');
 
       setTimeout(() => {
         copyText.textContent = 'Copiar';
-        copyBtn.classList.add('bg-slate-800/75', 'text-slate-200');
-        copyBtn.classList.remove('bg-emerald-500', 'text-slate-950');
+        copyBtn.style.backgroundColor = '';
+        copyBtn.classList.add('glass-tint-neutral', 'text-slate-100');
+        copyBtn.classList.remove('text-white');
       }, 2200);
     }
   </script>
